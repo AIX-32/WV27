@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pazator</title>
+    <title>Pazator · Sovereign AI Infrastructure</title>
     <meta name="description"
-        content="A faithful ecosystem of independent software. Affordable, local-first infrastructure for surveillance, intelligence, and operational systems." />
+        content="Sovereign AI systems for surveillance, intelligence and operations. Independent and local-first. Air-gapped, and deployed on hardware you own." />
     <meta name="theme-color" content="#606c38" />
     <link rel="icon" type="image/png" href="assets/logo.png" />
     <link rel="apple-touch-icon" href="assets/logo.png" />
@@ -14,7 +14,7 @@
     <meta property="og:site_name" content="Pazator" />
     <meta property="og:title" content="Pazator" />
     <meta property="og:description"
-        content="A faithful ecosystem of independent software. Affordable, local-first infrastructure for surveillance, intelligence, and operational systems." />
+        content="Sovereign AI systems for surveillance, intelligence and operations. Independent and local-first. Air-gapped, and deployed on hardware you own." />
     <meta property="og:url" content="https://aix-32.github.io/Pazator/" />
     <meta property="og:image" content="https://aix-32.github.io/Pazator/embed.png" />
     <meta property="og:image:width" content="2560" />
@@ -22,7 +22,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Pazator" />
     <meta name="twitter:description"
-        content="A faithful ecosystem of independent software. Affordable, local-first infrastructure for surveillance, intelligence, and operational systems." />
+        content="Sovereign AI systems for surveillance, intelligence and operations. Independent and local-first. Air-gapped, and deployed on hardware you own." />
     <meta name="twitter:image" content="https://aix-32.github.io/Pazator/embed.png" />
     <style>
         @font-face {
@@ -445,6 +445,11 @@
             margin-top: 20px;
         }
 
+        .mission-lead {
+            max-width: 62ch;
+            margin-top: 48px;
+        }
+
         .principles-head {
             display: flex;
             justify-content: space-between;
@@ -494,6 +499,19 @@
             color: var(--muted);
             line-height: 1.7;
             max-width: 34ch;
+        }
+
+        .sectors {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .sector-tag {
+            display: block;
+            margin-top: 18px;
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
         }
 
         .build {
@@ -619,6 +637,58 @@
             background: transparent;
         }
 
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--line);
+        }
+
+        .impact {
+            padding: 40px 32px 8px 0;
+            border-right: 1px solid var(--line);
+        }
+
+        .impact:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .impact:not(:first-child) {
+            padding-left: 32px;
+        }
+
+        .impact-num {
+            display: block;
+            font-size: clamp(48px, 6vw, 84px);
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .impact-unit {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        .impact h3 {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: -0.01em;
+            margin-bottom: 14px;
+        }
+
+        .impact p {
+            font-size: 16px;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 34ch;
+        }
+
         .cta {
             background: var(--dark);
             color: var(--bg);
@@ -642,6 +712,10 @@
 
         .cta-actions {
             margin-top: 48px;
+        }
+
+        .cta-actions .btn-ghost {
+            margin-left: 12px;
         }
 
         footer {
@@ -724,6 +798,20 @@
             }
 
             .principle:last-child {
+                border-bottom: none;
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .impact {
+                border-right: none;
+                border-bottom: 1px solid var(--line);
+                padding: 32px 0 !important;
+            }
+
+            .impact:last-child {
                 border-bottom: none;
             }
 
@@ -940,6 +1028,17 @@
         }
 
         @media (max-width: 680px) {
+            .mini-btn {
+                padding: 0 22px;
+                font-size: 11px;
+                letter-spacing: 0.14em;
+            }
+
+            .cta-actions .btn-ghost {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
             .drawer-scroll {
                 padding: 56px 22px 40px;
             }
@@ -953,7 +1052,7 @@
         <div class="intro-cover"></div>
         <div class="intro-stack">
             <img src="assets/madar.png" alt="" />
-            <img src="assets/jon.png" alt="" />
+            <img src="assets/jabir.png" alt="" />
             <img src="assets/nazer.png" alt="" />
         </div>
         <div class="intro-sweep"></div>
@@ -985,6 +1084,52 @@
                         operational systems: tools that handle large data volumes at low cost, with your data kept
                         where it belongs, in your hands.</p>
                     <p class="mission-body">We build for cases where enterprise vendors are not an option.</p>
+                </div>
+            </div>
+            <p class="mission-body mission-lead">Independent, local-first systems for surveillance, intelligence
+                and operations. They run on your hardware, inside your perimeter, and go live in weeks rather than
+                years.</p>
+        </div>
+    </section>
+
+    <section class="section offerings" id="offerings">
+        <div class="wrap">
+            <div class="principles-head">
+                <div>
+                    <div class="sec-label">Offerings</div>
+                    <h2 class="sec-title">Who it&rsquo;s for.</h2>
+                </div>
+                <p class="mission-body">Defense &amp; intelligence · Public safety · Critical infrastructure ·
+                    Regulated enterprise</p>
+            </div>
+            <div class="principles sectors">
+                <div class="principle">
+                    <span class="num">01</span>
+                    <h3>Defense &amp; intelligence</h3>
+                    <p>We turn fragmented battlefield and intelligence data into a plan someone can act on. Drone
+                        footage review, target folders, and decisions that move sensors on the ground.</p>
+                    <span class="sector-tag">Madar · Jabir</span>
+                </div>
+                <div class="principle">
+                    <span class="num">02</span>
+                    <h3>Public safety</h3>
+                    <p>Match faces and plates across thousands of cameras. No frame leaves your network. Watchlists,
+                        alerts and case evidence stay inside the perimeter.</p>
+                    <span class="sector-tag">Nāzer · Madar</span>
+                </div>
+                <div class="principle">
+                    <span class="num">03</span>
+                    <h3>Critical infrastructure</h3>
+                    <p>Protect sites, corridors and utilities with edge AI that keeps running when the internet
+                        doesn&rsquo;t. Detection is motion-triggered, on hardware you already own.</p>
+                    <span class="sector-tag">Nāzer · Madar</span>
+                </div>
+                <div class="principle">
+                    <span class="num">04</span>
+                    <h3>Regulated enterprise</h3>
+                    <p>Run investigations, financial crime and watchlist programs on a platform you host. Central
+                        accounts, one update channel and no cloud dependency.</p>
+                    <span class="sector-tag">Madar · Foolad</span>
                 </div>
             </div>
         </div>
@@ -1036,22 +1181,19 @@
                         <div class="status live">Live</div>
                     </div>
                     <h3>Madar</h3>
-                    <p>Everything you know lives here: people, vehicles, events, faces, plates, risk flags, alerts,
-                        cases and watchlists, all scoped by org and clearance so you only ever see what you're cleared
-                        for. Other apps in the ecosystem report into it and read back from it, which makes it the shared
-                        source of truth.</p>
+                    <p>The shared source of truth: people, vehicles, events, faces, plates, cases and watchlists.
+                        Scoped by org and clearance, so every team sees only what it is cleared for.</p>
                     <div class="card-go">Data platform &rarr;</div>
                 </a>
 
                 <div class="card soon">
                     <div class="card-top">
-                        <img class="tile" src="assets/jon.png" alt="JON" />
+                        <img class="tile" src="assets/jabir.png" alt="Jabir" />
                         <div class="status live">WIP</div>
                     </div>
-                    <h3>JON</h3>
-                    <p>The military arm of the ecosystem. Turns Madar's intelligence into operational plans: a
-                        threat map of everything you know, drone-footage review, and end-to-end targeting in one
-                        desktop app.</p>
+                    <h3>Jabir</h3>
+                    <p>Turns intelligence into operational plans. A threat map of everything you know, drone
+                        footage review and end-to-end targeting in one desktop app.</p>
                     <div class="card-go" style="color:var(--muted)">Operational planning</div>
                 </div>
 
@@ -1061,9 +1203,8 @@
                         <div class="status live">WIP</div>
                     </div>
                     <h3>Nāzer</h3>
-                    <p>Standalone air-gapped face-matching system with a native control app. Pooled camera workers
-                        run continuous or motion-scheduled detection and match locally, while biometric data stays
-                        inside the camera VLAN.</p>
+                    <p>Face and plate matching across thousands of cameras. Every frame stays inside your network.
+                        Air-gapped, with a native control app and no cloud dependency.</p>
                     <div class="card-go">Face matching &rarr;</div>
                 </a>
 
@@ -1073,9 +1214,44 @@
                         <div class="status live">Live</div>
                     </div>
                     <h3>Foolad</h3>
-                    <p>The backbone of the ecosystem. It handles updates, accounts, nural providers, models, and usage
-                        data.</p>
+                    <p>Accounts, updates, AI providers, models and usage in one local service. Updates come by USB,
+                        and the usage meter stays in your hands.</p>
                     <div class="card-go" style="color:var(--muted)">Accounts and updates</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section impact" id="impact">
+        <div class="wrap">
+            <div class="principles-head">
+                <div>
+                    <div class="sec-label">Impact</div>
+                    <h2 class="sec-title">What it does at scale.</h2>
+                </div>
+                <p class="mission-body">These are platform figures. Customer results are available under NDA.</p>
+            </div>
+            <div class="impact-grid">
+                <div class="impact">
+                    <span class="impact-num">25,000</span>
+                    <span class="impact-unit">cameras per deployment</span>
+                    <h3>A statewide fleet, on commodity hardware</h3>
+                    <p>A whole state's camera fleet, split across edge nodes. Each node does its own matching, so
+                        frames stay on site and there is no per-camera cloud bill.</p>
+                </div>
+                <div class="impact">
+                    <span class="impact-num">Minutes</span>
+                    <span class="impact-unit">from footage to approved plan</span>
+                    <h3>The whole loop in one app</h3>
+                    <p>Drone footage, detections and target folders in one app. A person approves the plan, then
+                        linked sensors move. No report landing next week.</p>
+                </div>
+                <div class="impact">
+                    <span class="impact-num">Weeks</span>
+                    <span class="impact-unit">from delivery to live</span>
+                    <h3>Air-gapped from day one</h3>
+                    <p>Installed on hardware you own and updated by USB. One account works across the whole
+                        ecosystem.</p>
                 </div>
             </div>
         </div>
@@ -1083,12 +1259,12 @@
 
     <section class="cta">
         <div class="wrap">
-            <h2 class="cta-title">Want more?</h2>
-            <p class="cta-sub">Join the Discord for demos and previews of the systems.</p>
+            <h2 class="cta-title">See it on your own data.</h2>
+            <p class="cta-sub">A 20-minute walkthrough on your mission and your hardware. If you would rather read
+                first, the technical brief is here.</p>
             <div class="cta-actions">
-                <a class="btn btn-primary js-demo" href="#">Get a demo</a>
-                <a class="btn btn-ghost" href="https://discord.gg/jX4Nm9Hq8P" target="_blank"
-                    style="margin-left:12px">Join Discord</a>
+                <a class="btn btn-primary js-demo" href="#">Book a demo</a>
+                <a class="btn btn-ghost" href="./docs/technical.html">Read the technical brief</a>
             </div>
         </div>
     </section>
@@ -1171,8 +1347,10 @@
         var drawer = document.getElementById("drawer");
         var backdrop = document.getElementById("drawerBackdrop");
         var lastFocus = null;
+        var closeTimer = null;
 
         function openDrawer() {
+            if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
             lastFocus = document.activeElement;
             drawer.hidden = false;
             backdrop.hidden = false;
@@ -1188,7 +1366,9 @@
             drawer.classList.remove("open");
             backdrop.classList.remove("open");
             if (lastFocus) lastFocus.focus();
-            setTimeout(function () { drawer.hidden = true; backdrop.hidden = true; }, 400);
+            closeTimer = setTimeout(function () {
+                drawer.hidden = true; backdrop.hidden = true; closeTimer = null;
+            }, 400);
         }
 
         document.querySelectorAll(".js-demo").forEach(function (el) {
