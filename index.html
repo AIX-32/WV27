@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
+    <script>document.documentElement.classList.add("js");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WV27 · Independent Software</title>
     <meta name="description"
@@ -68,6 +69,7 @@
         html {
             font-size: 16px;
             scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
         }
 
         body {
@@ -100,22 +102,25 @@
             pointer-events: none;
         }
 
+        html.js:not(.intro-ready) .intro * {
+            animation-play-state: paused;
+        }
+
         .intro-cover {
             position: absolute;
             inset: 0;
             z-index: 0;
             background: #fff;
-            animation: introCover 0.04s linear 1.46s forwards;
+            animation: introCover 0.04s linear 1.55s forwards;
         }
 
         .intro-stack {
             --isz: clamp(56px, 13vw, 96px);
-            --gap: clamp(72px, 15vw, 128px);
+            --gap: clamp(64px, 12vw, 104px);
             position: relative;
             z-index: 1;
             display: grid;
-            animation: introShrink 0.28s cubic-bezier(0.76, 0, 0.24, 1) 0.75s both,
-                introDrop 0.12s linear 1.4s forwards;
+            animation: introDrop 0.1s linear 1.4s forwards;
         }
 
         .intro-stack img {
@@ -123,22 +128,40 @@
             width: var(--isz);
             height: var(--isz);
             display: block;
-            transform: translateX(var(--tx));
+        }
+
+        .intro-stack .intro-brand {
+            z-index: 2;
+            transform: scale(4.5);
+            animation: introBrandZoom 0.3s cubic-bezier(0.76, 0, 0.24, 1) 0.15s both,
+                introBrandCollapse 0.3s ease 0.45s forwards;
+            will-change: transform, clip-path;
+        }
+
+        .intro-stack img:not(.intro-brand) {
+            visibility: hidden;
+            animation: introFan 0.5s ease 0.6s forwards;
+            will-change: transform;
         }
 
         .intro-stack img:nth-child(1) {
-            --tx: calc(-1 * var(--gap));
-            animation: introFlicker 0.55s steps(1, end) 0.03s both;
+            --tx: calc(-2 * var(--gap));
         }
 
         .intro-stack img:nth-child(2) {
-            --tx: 0px;
-            animation: introFlicker 0.42s steps(1, end) 0.12s both;
+            --tx: calc(-1 * var(--gap));
         }
 
         .intro-stack img:nth-child(3) {
+            --tx: 0px;
+        }
+
+        .intro-stack img:nth-child(4) {
             --tx: var(--gap);
-            animation: introFlicker 0.65s steps(1, end) 0s both;
+        }
+
+        .intro-stack img:nth-child(5) {
+            --tx: calc(2 * var(--gap));
         }
 
         .intro-sweep {
@@ -147,58 +170,38 @@
             z-index: 10;
             background: var(--accent);
             transform: translateX(-101%);
-            animation: introSweep 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.1s forwards;
+            animation: introSweep 0.7s cubic-bezier(0.76, 0, 0.24, 1) 1.15s forwards;
         }
 
-        @keyframes introFlicker {
-            0% {
-                opacity: 0;
-            }
-
-            8% {
-                opacity: 1;
-            }
-
-            13% {
-                opacity: 0;
-            }
-
-            24% {
-                opacity: 1;
-            }
-
-            29% {
-                opacity: 0;
-            }
-
-            42% {
-                opacity: 1;
-            }
-
-            48% {
-                opacity: 0;
-            }
-
-            64% {
-                opacity: 1;
-            }
-
-            72% {
-                opacity: 0;
-            }
-
-            100% {
-                opacity: 1;
-            }
-        }
-
-        @keyframes introShrink {
+        @keyframes introBrandZoom {
             from {
                 transform: scale(4.5);
             }
 
             to {
                 transform: scale(1);
+            }
+        }
+
+        @keyframes introBrandCollapse {
+            0% {
+                clip-path: inset(0 0 0 0);
+            }
+
+            100% {
+                clip-path: inset(0 50% 0 50%);
+            }
+        }
+
+        @keyframes introFan {
+            0% {
+                visibility: visible;
+                transform: translateX(0);
+            }
+
+            100% {
+                visibility: visible;
+                transform: translateX(var(--tx));
             }
         }
 
@@ -723,6 +726,11 @@
             color: var(--bg);
             border-top: 1px solid rgba(242, 242, 240, 0.12);
             padding: 72px 0 48px;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .foot-grid {
@@ -734,8 +742,9 @@
         }
 
         .foot-brand {
-            font-size: 15px;
-            letter-spacing: 0.3em;
+            font-size: clamp(44px, 8vw, 112px);
+            line-height: 1;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
         }
 
@@ -766,6 +775,337 @@
             font-size: 12px;
             letter-spacing: 0.1em;
             color: rgba(242, 242, 240, 0.4);
+        }
+
+        .hero,
+        .showcase,
+        footer {
+            scroll-snap-align: start;
+        }
+
+        .bars {
+            scroll-snap-align: end;
+        }
+
+        .showcase,
+        footer {
+            scroll-snap-stop: always;
+        }
+
+        html.bar-animating {
+            scroll-snap-type: none;
+        }
+
+        .bars {
+            padding: 56px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .bars-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+        }
+
+        .bars-head .sec-label {
+            margin-bottom: 0;
+        }
+
+        .bars-count {
+            font-size: 11px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .bar {
+            border-top: 1px solid var(--line);
+        }
+
+        .bar:last-child {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .bar summary {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 56px 150px 1fr 24px;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .bar summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .bar summary:hover {
+            background: #eaeae6;
+        }
+
+        .bar summary:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+        }
+
+        .bar-num {
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+        }
+
+        .bar-label {
+            font-size: 11px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .bar-title {
+            font-size: 20px;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        .bar-plus {
+            position: relative;
+            width: 12px;
+            height: 12px;
+            justify-self: end;
+        }
+
+        .bar-plus::before,
+        .bar-plus::after {
+            content: '';
+            position: absolute;
+            background: var(--accent);
+            transition: transform 0.25s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+
+        .bar-plus::before {
+            left: 0;
+            top: 5.5px;
+            width: 12px;
+            height: 1px;
+        }
+
+        .bar-plus::after {
+            top: 0;
+            left: 5.5px;
+            width: 1px;
+            height: 12px;
+        }
+
+        .bar summary[aria-expanded="true"] .bar-plus::after {
+            transform: scaleY(0);
+        }
+
+        .bar-body-inner {
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .bar-body-pad {
+            padding: 8px 0 44px;
+        }
+
+        .has-js .bar-body {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            overflow: hidden;
+            transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.28s ease;
+        }
+
+        .has-js .bar.is-open .bar-body {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .has-js .bar-body {
+                transition: none;
+            }
+        }
+
+        .bar-body .bar-lead {
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 62ch;
+            margin-bottom: 28px;
+        }
+
+        .bar-body .mission-lead {
+            margin-top: 20px;
+        }
+
+        .bar-body .principle,
+        .bar-body .impact {
+            padding-top: 28px;
+        }
+
+        .bar-body .cta-actions {
+            margin-top: 0;
+        }
+
+        .showcase {
+            position: relative;
+            height: 100vh;
+            height: 100svh;
+            overflow: hidden;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .slide.is-active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .slide-inner {
+            width: 100%;
+            padding-left: 100px;
+            padding-right: 100px;
+        }
+
+        .slide-kicker {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            font-size: 12px;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 28px;
+        }
+
+        .slide-title {
+            font-size: clamp(64px, 13vw, 200px);
+            line-height: 0.9;
+            letter-spacing: -0.03em;
+            font-weight: 300;
+        }
+
+        .slide-copy {
+            font-size: clamp(18px, 2vw, 24px);
+            line-height: 1.55;
+            color: var(--muted);
+            max-width: 46ch;
+            margin-top: 32px;
+        }
+
+        .slide-link {
+            display: inline-block;
+            margin-top: 36px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--accent);
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .showcase-arrow {
+            position: absolute;
+            top: 50%;
+            z-index: 8;
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            padding: 0;
+            background: var(--bg);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            cursor: pointer;
+            transform: translateY(-50%);
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .showcase-arrow:hover {
+            background: var(--accent);
+            color: var(--accent-ink);
+            border-color: var(--accent);
+        }
+
+        .showcase-arrow:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .showcase-arrow.prev {
+            left: 28px;
+        }
+
+        .showcase-arrow.next {
+            right: 28px;
+        }
+
+        .showcase-arrow svg {
+            display: block;
+        }
+
+        .showcase-nav {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 44px;
+            z-index: 6;
+        }
+
+        .showcase-nav .wrap {
+            display: flex;
+            gap: 10px;
+        }
+
+        .showcase-dot {
+            width: 44px;
+            height: 2px;
+            padding: 0;
+            border: none;
+            background: rgba(128, 128, 128, 0.35);
+            cursor: pointer;
+        }
+
+        .showcase-dot.is-active {
+            background: var(--accent);
+        }
+
+        .showcase-sweep {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            background: var(--accent);
+            transform: translate3d(-101%, 0, 0);
+            display: grid;
+            place-items: center;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .showcase-sweep.run {
+            animation: introSweep 0.8s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+        }
+
+        .showcase-sweep img {
+            display: block;
+            width: clamp(72px, 9vw, 112px);
+            height: auto;
         }
 
         @media (max-width: 900px) {
@@ -829,6 +1169,72 @@
 
             .cta {
                 padding: 80px 0;
+            }
+
+            .bars {
+                padding: 96px 0 40px;
+            }
+
+            .bar summary {
+                grid-template-columns: 36px 1fr 20px;
+                grid-template-areas: "num title plus" "num label plus";
+                row-gap: 2px;
+                padding: 16px 4px;
+            }
+
+            .bar-num {
+                grid-area: num;
+            }
+
+            .bar-label {
+                grid-area: label;
+            }
+
+            .bar-title {
+                grid-area: title;
+                font-size: 17px;
+            }
+
+            .bar-plus {
+                grid-area: plus;
+            }
+
+            .bar-body-pad {
+                padding-bottom: 32px;
+            }
+
+            .bar-body .principle,
+            .bar-body .impact {
+                padding: 24px 0 !important;
+            }
+
+            .slide-inner {
+                padding: 0 24px;
+            }
+
+            .showcase-nav {
+                bottom: 28px;
+            }
+
+            .showcase-nav .wrap {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .showcase-arrow {
+                top: auto;
+                bottom: 16px;
+                width: 40px;
+                height: 40px;
+                transform: none;
+            }
+
+            .showcase-arrow.prev {
+                left: 16px;
+            }
+
+            .showcase-arrow.next {
+                right: 16px;
             }
         }
 
@@ -1051,9 +1457,12 @@
     <div class="intro" aria-hidden="true">
         <div class="intro-cover"></div>
         <div class="intro-stack">
-            <img src="assets/madar.png" alt="" />
+            <img src="assets/paydar.png" alt="" />
             <img src="assets/jabir.png" alt="" />
+            <img src="assets/foolad.png" alt="" />
+            <img src="assets/madar.png" alt="" />
             <img src="assets/nazer.png" alt="" />
+            <img class="intro-brand" src="assets/logo.png" alt="" />
         </div>
         <div class="intro-sweep"></div>
     </div>
@@ -1074,196 +1483,233 @@
         </div>
     </section>
 
-    <section class="section mission" id="mission">
+    <section class="bars" id="info">
         <div class="wrap">
-            <div class="sec-label">Mission</div>
-            <div class="mission-cols">
-                <h2 class="sec-title">Affordable tools for large-scale data.</h2>
-                <div>
-                    <p class="mission-body">WV27 builds infrastructure for surveillance, intelligence, and
-                        operational systems: tools that handle large data volumes at low cost, with your data kept
-                        where it belongs, in your hands.</p>
-                    <p class="mission-body">We build for cases where enterprise vendors are not an option.</p>
-                </div>
-            </div>
-            <p class="mission-body mission-lead">Independent, local-first systems for surveillance, intelligence
-                and operations. They run on your hardware, inside your perimeter, and go live in weeks rather than
-                years.</p>
-        </div>
-    </section>
-
-    <section class="section offerings" id="offerings">
-        <div class="wrap">
-            <div class="principles-head">
-                <div>
-                    <div class="sec-label">Offerings</div>
-                    <h2 class="sec-title">Who it&rsquo;s for.</h2>
-                </div>
-                <p class="mission-body">Defense &amp; intelligence · Public safety · Critical infrastructure ·
-                    Regulated enterprise</p>
-            </div>
-            <div class="principles sectors">
-                <div class="principle">
-                    <span class="num">01</span>
-                    <h3>Defense &amp; intelligence</h3>
-                    <p>We turn fragmented battlefield and intelligence data into a plan someone can act on. Drone
-                        footage review, target folders, and decisions that move sensors on the ground.</p>
-                    <span class="sector-tag">Madar · Jabir</span>
-                </div>
-                <div class="principle">
-                    <span class="num">02</span>
-                    <h3>Public safety</h3>
-                    <p>Match faces and plates across thousands of cameras. No frame leaves your network. Watchlists,
-                        alerts and case evidence stay inside the perimeter.</p>
-                    <span class="sector-tag">Nāzer · Madar</span>
-                </div>
-                <div class="principle">
-                    <span class="num">03</span>
-                    <h3>Critical infrastructure</h3>
-                    <p>Protect sites, corridors and utilities with edge AI that keeps running when the internet
-                        doesn&rsquo;t. Detection is motion-triggered, on hardware you already own.</p>
-                    <span class="sector-tag">Nāzer · Madar</span>
-                </div>
-                <div class="principle">
-                    <span class="num">04</span>
-                    <h3>Regulated enterprise</h3>
-                    <p>Run investigations, financial crime and watchlist programs on a platform you host. Central
-                        accounts, one update channel and no cloud dependency.</p>
-                    <span class="sector-tag">Madar · Foolad</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section build">
-        <div class="wrap">
-            <div class="principles-head">
-                <div>
-                    <div class="sec-label">Approach</div>
-                    <h2 class="sec-title">How we build.</h2>
-                </div>
-            </div>
-            <div class="principles">
-                <div class="principle">
-                    <span class="num">01</span>
-                    <h3>Local-first by default</h3>
-                    <p>Your data stays on your hardware. Nothing leaves the perimeter unless you decide it should.</p>
-                </div>
-                <div class="principle">
-                    <span class="num">02</span>
-                    <h3>Affordable at scale</h3>
-                    <p>Built to ingest and analyze millions of records without enterprise licensing or pricing.</p>
-                </div>
-                <div class="principle">
-                    <span class="num">03</span>
-                    <h3>Air-gap ready</h3>
-                    <p>Deployable with no internet and no cloud dependency, built for networks where nothing is
-                        allowed to leave.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section projects" id="projects">
-        <div class="wrap">
-            <div class="projects-head">
-                <div>
-                    <div class="sec-label">Projects</div>
-                    <h2 class="sec-title">Our work.</h2>
-                </div>
-                <div class="status">4 systems</div>
+            <div class="bars-head">
+                <div class="sec-label">Overview</div>
+                <div class="bars-count">05 bars</div>
             </div>
 
-            <div class="projects-grid">
-                <a href="https://aix-32.github.io/Madar/" target="_blank" class="card">
-                    <div class="card-top">
-                        <img class="tile" src="assets/madar.png" alt="Madar" />
-                        <div class="status live">Live</div>
+            <details class="bar" id="mission">
+                <summary>
+                    <span class="bar-num">01</span>
+                    <span class="bar-label">Mission</span>
+                    <span class="bar-title">Affordable tools for large-scale data.</span>
+                    <span class="bar-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="bar-body">
+                    <div class="mission-cols">
+                        <p class="mission-body">WV27 builds infrastructure for surveillance, intelligence, and
+                            operational systems: tools that handle large data volumes at low cost, with your data
+                            kept where it belongs, in your hands.</p>
+                        <div>
+                            <p class="mission-body">We build for cases where enterprise vendors are not an option.</p>
+                        </div>
                     </div>
-                    <h3>Madar</h3>
-                    <p>The shared source of truth: people, vehicles, events, faces, plates, cases and watchlists.
-                        Scoped by org and clearance, so every team sees only what it is cleared for.</p>
-                    <div class="card-go">Data platform &rarr;</div>
-                </a>
-
-                <a href="https://aix-32.github.io/Jabir/" target="_blank" class="card">
-                    <div class="card-top">
-                        <img class="tile" src="assets/jabir.png" alt="Jabir" />
-                        <div class="status live">WIP</div>
-                    </div>
-                    <h3>Jabir</h3>
-                    <p>Turns intelligence into operational plans. A threat map of everything you know, drone
-                        footage review and end-to-end targeting in one desktop app.</p>
-                    <div class="card-go">Operational planning &rarr;</div>
-                </a>
-
-                <a href="https://aix-32.github.io/Nazer/" target="_blank" class="card">
-                    <div class="card-top">
-                        <img class="tile" src="assets/nazer.png" alt="Nazer" />
-                        <div class="status live">WIP</div>
-                    </div>
-                    <h3>Nāzer</h3>
-                    <p>Face and plate matching across thousands of cameras. Every frame stays inside your network.
-                        Air-gapped, with a native control app and no cloud dependency.</p>
-                    <div class="card-go">Face matching &rarr;</div>
-                </a>
-
-                <div class="card wide soon">
-                    <div class="card-top">
-                        <img class="tile" src="assets/foolad.png" alt="Foolad" />
-                        <div class="status live">Live</div>
-                    </div>
-                    <h3>Foolad</h3>
-                    <p>Accounts, updates, AI providers, models and usage in one local service. Updates come by USB,
-                        and the usage meter stays in your hands.</p>
-                    <div class="card-go" style="color:var(--muted)">Accounts and updates</div>
+                    <p class="mission-body mission-lead">Independent, local-first systems for surveillance,
+                        intelligence and operations. They run on your hardware, inside your perimeter, and go live
+                        in weeks rather than years.</p>
                 </div>
-            </div>
+            </details>
+
+            <details class="bar" id="offerings">
+                <summary>
+                    <span class="bar-num">02</span>
+                    <span class="bar-label">Offerings</span>
+                    <span class="bar-title">Who it&rsquo;s for.</span>
+                    <span class="bar-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="bar-body">
+                    <p class="bar-lead">Defense &amp; intelligence · Public safety · Critical infrastructure ·
+                        Regulated enterprise</p>
+                    <div class="principles sectors">
+                        <div class="principle">
+                            <span class="num">01</span>
+                            <h3>Defense &amp; intelligence</h3>
+                            <p>We turn fragmented battlefield and intelligence data into a plan someone can act on.
+                                Drone footage review, target folders, and decisions that move sensors on the ground.</p>
+                            <span class="sector-tag">Madar · Jabir</span>
+                        </div>
+                        <div class="principle">
+                            <span class="num">02</span>
+                            <h3>Public safety</h3>
+                            <p>Match faces and plates across thousands of cameras. No frame leaves your network.
+                                Watchlists, alerts and case evidence stay inside the perimeter.</p>
+                            <span class="sector-tag">Nāzer · Madar</span>
+                        </div>
+                        <div class="principle">
+                            <span class="num">03</span>
+                            <h3>Critical infrastructure</h3>
+                            <p>Protect sites, corridors and utilities with edge AI that keeps running when the
+                                internet doesn&rsquo;t. Detection is motion-triggered, on hardware you already own.</p>
+                            <span class="sector-tag">Nāzer · Madar</span>
+                        </div>
+                        <div class="principle">
+                            <span class="num">04</span>
+                            <h3>Regulated enterprise</h3>
+                            <p>Run investigations, financial crime and watchlist programs on a platform you host.
+                                Central accounts, one update channel and no cloud dependency.</p>
+                            <span class="sector-tag">Madar · Foolad</span>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="bar">
+                <summary>
+                    <span class="bar-num">03</span>
+                    <span class="bar-label">Approach</span>
+                    <span class="bar-title">How we build.</span>
+                    <span class="bar-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="bar-body">
+                    <div class="principles">
+                        <div class="principle">
+                            <span class="num">01</span>
+                            <h3>Local-first by default</h3>
+                            <p>Your data stays on your hardware. Nothing leaves the perimeter unless you decide it
+                                should.</p>
+                        </div>
+                        <div class="principle">
+                            <span class="num">02</span>
+                            <h3>Affordable at scale</h3>
+                            <p>Built to ingest and analyze millions of records without enterprise licensing or
+                                pricing.</p>
+                        </div>
+                        <div class="principle">
+                            <span class="num">03</span>
+                            <h3>Air-gap ready</h3>
+                            <p>Deployable with no internet and no cloud dependency, built for networks where
+                                nothing is allowed to leave.</p>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="bar" id="impact">
+                <summary>
+                    <span class="bar-num">04</span>
+                    <span class="bar-label">Impact</span>
+                    <span class="bar-title">What it does at scale.</span>
+                    <span class="bar-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="bar-body">
+                    <p class="bar-lead">These are platform figures. Customer results are available under NDA.</p>
+                    <div class="impact-grid">
+                        <div class="impact">
+                            <span class="impact-num">25,000</span>
+                            <span class="impact-unit">cameras per deployment</span>
+                            <h3>A statewide fleet, on commodity hardware</h3>
+                            <p>A whole state's camera fleet, split across edge nodes. Each node does its own
+                                matching, so frames stay on site and there is no per-camera cloud bill.</p>
+                        </div>
+                        <div class="impact">
+                            <span class="impact-num">Minutes</span>
+                            <span class="impact-unit">from footage to approved plan</span>
+                            <h3>The whole loop in one app</h3>
+                            <p>Drone footage, detections and target folders in one app. A person approves the plan,
+                                then linked sensors move. No report landing next week.</p>
+                        </div>
+                        <div class="impact">
+                            <span class="impact-num">Weeks</span>
+                            <span class="impact-unit">from delivery to live</span>
+                            <h3>Air-gapped from day one</h3>
+                            <p>Installed on hardware you own and updated by USB. One account works across the whole
+                                ecosystem.</p>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="bar">
+                <summary>
+                    <span class="bar-num">05</span>
+                    <span class="bar-label">Demo</span>
+                    <span class="bar-title">See it on your own data.</span>
+                    <span class="bar-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="bar-body">
+                    <p class="bar-lead">A 20-minute walkthrough on your mission and your hardware.</p>
+                    <div class="cta-actions">
+                        <a class="btn btn-primary js-demo" href="#">Book a demo</a>
+                    </div>
+                </div>
+            </details>
         </div>
     </section>
 
-    <section class="section impact" id="impact">
-        <div class="wrap">
-            <div class="principles-head">
-                <div>
-                    <div class="sec-label">Impact</div>
-                    <h2 class="sec-title">What it does at scale.</h2>
-                </div>
-                <p class="mission-body">These are platform figures. Customer results are available under NDA.</p>
-            </div>
-            <div class="impact-grid">
-                <div class="impact">
-                    <span class="impact-num">25,000</span>
-                    <span class="impact-unit">cameras per deployment</span>
-                    <h3>A statewide fleet, on commodity hardware</h3>
-                    <p>A whole state's camera fleet, split across edge nodes. Each node does its own matching, so
-                        frames stay on site and there is no per-camera cloud bill.</p>
-                </div>
-                <div class="impact">
-                    <span class="impact-num">Minutes</span>
-                    <span class="impact-unit">from footage to approved plan</span>
-                    <h3>The whole loop in one app</h3>
-                    <p>Drone footage, detections and target folders in one app. A person approves the plan, then
-                        linked sensors move. No report landing next week.</p>
-                </div>
-                <div class="impact">
-                    <span class="impact-num">Weeks</span>
-                    <span class="impact-unit">from delivery to live</span>
-                    <h3>Air-gapped from day one</h3>
-                    <p>Installed on hardware you own and updated by USB. One account works across the whole
-                        ecosystem.</p>
-                </div>
+    <section class="showcase" id="showcase" aria-label="Products">
+        <div class="slide is-active" data-logo="assets/madar.png">
+            <div class="wrap slide-inner">
+                <div class="slide-kicker"><span>01 / 05</span><span>Data platform</span></div>
+                <h2 class="slide-title">Madar</h2>
+                <p class="slide-copy">The shared source of truth: people, vehicles, events, faces, plates, cases and
+                    watchlists. Scoped by org and clearance, so every team sees only what it is cleared for.</p>
+                <a class="slide-link" href="https://aix-32.github.io/Madar/" target="_blank">Explore Madar &rarr;</a>
             </div>
         </div>
-    </section>
 
-    <section class="cta">
-        <div class="wrap">
-            <h2 class="cta-title">See it on your own data.</h2>
-            <p class="cta-sub">A 20-minute walkthrough on your mission and your hardware.</p>
-            <div class="cta-actions">
-                <a class="btn btn-primary js-demo" href="#">Book a demo</a>
+        <div class="slide" data-logo="assets/jabir.png">
+            <div class="wrap slide-inner">
+                <div class="slide-kicker"><span>02 / 05</span><span>Operational planning</span></div>
+                <h2 class="slide-title">Jabir</h2>
+                <p class="slide-copy">Turns intelligence into operational plans. A threat map of everything you know,
+                    drone footage review and end-to-end targeting in one desktop app.</p>
+                <a class="slide-link" href="https://aix-32.github.io/Jabir/" target="_blank">Explore Jabir &rarr;</a>
             </div>
+        </div>
+
+        <div class="slide" data-logo="assets/nazer.png">
+            <div class="wrap slide-inner">
+                <div class="slide-kicker"><span>03 / 05</span><span>Face matching</span></div>
+                <h2 class="slide-title">Nāzer</h2>
+                <p class="slide-copy">Face and plate matching across thousands of cameras. Every frame stays inside
+                    your network. Air-gapped, with a native control app and no cloud dependency.</p>
+                <a class="slide-link" href="https://aix-32.github.io/Nazer/" target="_blank">Explore Nāzer &rarr;</a>
+            </div>
+        </div>
+
+        <div class="slide" data-logo="assets/foolad.png">
+            <div class="wrap slide-inner">
+                <div class="slide-kicker"><span>04 / 05</span><span>Accounts and updates</span></div>
+                <h2 class="slide-title">Foolad</h2>
+                <p class="slide-copy">Accounts, updates, AI providers, models and usage in one local service. Updates
+                    come by USB, and the usage meter stays in your hands.</p>
+            </div>
+        </div>
+
+        <div class="slide" data-logo="assets/paydar.png">
+            <div class="wrap slide-inner">
+                <div class="slide-kicker"><span>05 / 05</span><span>Field client</span></div>
+                <h2 class="slide-title">Paydar</h2>
+                <p class="slide-copy">The field client of the ecosystem. Today's plans, objective, target, numbered
+                    waypoints, an offline map and four mission buttons on the squad member's phone.</p>
+            </div>
+        </div>
+
+        <button class="showcase-arrow prev" type="button" aria-label="Previous product">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 17" width="14" height="14">
+                <path stroke="currentColor" d="M10.5 2.5L5 8.5l5.5 6" />
+            </svg>
+        </button>
+        <button class="showcase-arrow next" type="button" aria-label="Next product">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 17" width="14" height="14">
+                <path stroke="currentColor" d="M6.5 2.5L12 8.5l-5.5 6" />
+            </svg>
+        </button>
+
+        <div class="showcase-nav">
+            <div class="wrap">
+                <button class="showcase-dot is-active" type="button" aria-label="Show Madar"></button>
+                <button class="showcase-dot" type="button" aria-label="Show Jabir"></button>
+                <button class="showcase-dot" type="button" aria-label="Show Nāzer"></button>
+                <button class="showcase-dot" type="button" aria-label="Show Foolad"></button>
+                <button class="showcase-dot" type="button" aria-label="Show Paydar"></button>
+            </div>
+        </div>
+
+        <div class="showcase-sweep" aria-hidden="true">
+            <img src="assets/madar.png" alt="" />
         </div>
     </section>
 
@@ -1333,6 +1779,23 @@
     </aside>
 
     <script>
+        (function () {
+            var imgs = document.querySelectorAll(".intro-stack img");
+            var left = imgs.length;
+            if (!left) { document.documentElement.classList.add("intro-ready"); return; }
+            Array.prototype.forEach.call(imgs, function (img) {
+                var done = function () {
+                    left--;
+                    if (left <= 0) document.documentElement.classList.add("intro-ready");
+                };
+                if (img.complete) done();
+                else {
+                    img.addEventListener("load", done, { once: true });
+                    img.addEventListener("error", done, { once: true });
+                }
+            });
+        })();
+
         var COUNTRIES = ("Afghanistan,Albania,Algeria,Andorra,Angola,Argentina,Armenia,Australia,Austria,Azerbaijan,Bahamas,Bahrain,Bangladesh,Barbados,Belarus,Belgium,Belize,Benin,Bhutan,Bolivia,Bosnia and Herzegovina,Botswana,Brazil,Brunei,Bulgaria,Burkina Faso,Burundi,Cambodia,Cameroon,Canada,Cape Verde,Central African Republic,Chad,Chile,China,Colombia,Comoros,Congo (Brazzaville),Congo (Kinshasa),Costa Rica,Croatia,Cuba,Cyprus,Czechia,Denmark,Djibouti,Dominica,Dominican Republic,Ecuador,Egypt,El Salvador,Equatorial Guinea,Eritrea,Estonia,Eswatini,Ethiopia,Fiji,Finland,France,Gabon,Gambia,Georgia,Germany,Ghana,Greece,Greenland,Guatemala,Guinea,Guinea-Bissau,Guyana,Haiti,Honduras,Hong Kong,Hungary,Iceland,India,Indonesia,Iran,Iraq,Ireland,Israel,Italy,Jamaica,Japan,Jordan,Kazakhstan,Kenya,Kiribati,Kuwait,Kyrgyzstan,Laos,Latvia,Lebanon,Lesotho,Liberia,Libya,Liechtenstein,Lithuania,Luxembourg,Macao,Madagascar,Malawi,Malaysia,Maldives,Mali,Malta,Mauritania,Mauritius,Mexico,Moldova,Monaco,Mongolia,Montenegro,Morocco,Mozambique,Myanmar,Namibia,Nauru,Nepal,Netherlands,New Zealand,Nicaragua,Niger,Nigeria,North Korea,North Macedonia,Norway,Oman,Pakistan,Palau,Palestine,Panama,Papua New Guinea,Paraguay,Peru,Philippines,Poland,Portugal,Qatar,Romania,Russia,Rwanda,Samoa,San Marino,Saudi Arabia,Senegal,Serbia,Seychelles,Sierra Leone,Singapore,Slovakia,Slovenia,Solomon Islands,Somalia,South Africa,South Korea,South Sudan,Spain,Sri Lanka,Sudan,Suriname,Sweden,Switzerland,Syria,Taiwan,Tajikistan,Tanzania,Thailand,Togo,Tonga,Trinidad and Tobago,Tunisia,Turkey,Turkmenistan,Tuvalu,Uganda,Ukraine,United Arab Emirates,United Kingdom,United States,Uruguay,Uzbekistan,Vanuatu,Vatican City,Venezuela,Vietnam,Yemen,Zambia,Zimbabwe").split(",");
 
         var countrySel = document.querySelector("#demoForm select[name=country]");
@@ -1409,6 +1872,119 @@
             demoForm.hidden = true;
             document.getElementById("drawerSuccess").hidden = false;
         }
+
+        (function () {
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            document.documentElement.classList.add("has-js");
+            document.querySelectorAll(".bar").forEach(function (bar) {
+                var summary = bar.querySelector("summary");
+                var body = bar.querySelector(".bar-body");
+                var inner = document.createElement("div");
+                inner.className = "bar-body-inner";
+                var pad = document.createElement("div");
+                pad.className = "bar-body-pad";
+                while (body.firstChild) pad.appendChild(body.firstChild);
+                inner.appendChild(pad);
+                body.appendChild(inner);
+                var timer = null;
+                summary.setAttribute("aria-expanded", bar.open ? "true" : "false");
+                if (bar.open) bar.classList.add("is-open");
+                summary.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    if (timer) { clearTimeout(timer); timer = null; }
+                    var root = document.documentElement;
+                    if (!bar.classList.contains("is-open")) {
+                        bar.open = true;
+                        void body.offsetHeight;
+                        bar.classList.add("is-open");
+                        summary.setAttribute("aria-expanded", "true");
+                        if (reduce) return;
+                        root.classList.add("bar-animating");
+                        timer = setTimeout(function () {
+                            root.classList.remove("bar-animating");
+                            timer = null;
+                        }, 440);
+                    } else {
+                        bar.classList.remove("is-open");
+                        summary.setAttribute("aria-expanded", "false");
+                        if (reduce) { bar.open = false; return; }
+                        root.classList.add("bar-animating");
+                        timer = setTimeout(function () {
+                            if (!bar.classList.contains("is-open")) bar.open = false;
+                            root.classList.remove("bar-animating");
+                            timer = null;
+                        }, 440);
+                    }
+                });
+            });
+        })();
+
+        (function () {
+            var showcase = document.getElementById("showcase");
+            if (!showcase) return;
+            var slides = Array.prototype.slice.call(showcase.querySelectorAll(".slide"));
+            var dots = Array.prototype.slice.call(showcase.querySelectorAll(".showcase-dot"));
+            var sweep = showcase.querySelector(".showcase-sweep");
+            var sweepLogo = sweep.querySelector("img");
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            var current = 0, busy = false, timer = null;
+
+            function activate(i) {
+                current = i;
+                slides.forEach(function (s, n) { s.classList.toggle("is-active", n === i); });
+                dots.forEach(function (d, n) {
+                    d.classList.toggle("is-active", n === i);
+                    d.setAttribute("aria-current", n === i ? "true" : "false");
+                });
+            }
+
+            function goTo(i) {
+                i = (i + slides.length) % slides.length;
+                if (i === current || busy) return;
+                if (reduce) { activate(i); return; }
+                busy = true;
+                sweepLogo.src = slides[i].getAttribute("data-logo");
+                sweep.classList.remove("run");
+                void sweep.offsetWidth;
+                sweep.classList.add("run");
+                window.setTimeout(function () { activate(i); }, 360);
+                window.setTimeout(function () {
+                    busy = false;
+                    sweep.classList.remove("run");
+                }, 800);
+            }
+
+            function start() {
+                stop();
+                if (reduce) return;
+                timer = window.setInterval(function () { goTo(current + 1); }, 4000);
+            }
+
+            function stop() {
+                if (timer) { clearInterval(timer); timer = null; }
+            }
+
+            dots.forEach(function (dot, n) {
+                dot.addEventListener("click", function () { goTo(n); start(); });
+            });
+
+            var prevBtn = showcase.querySelector(".showcase-arrow.prev");
+            var nextBtn = showcase.querySelector(".showcase-arrow.next");
+            prevBtn.addEventListener("click", function () { goTo(current - 1); start(); });
+            nextBtn.addEventListener("click", function () { goTo(current + 1); start(); });
+
+            if ("IntersectionObserver" in window) {
+                new IntersectionObserver(function (entries) {
+                    if (entries[0].isIntersecting) start(); else stop();
+                }, { threshold: 0.5 }).observe(showcase);
+            } else {
+                start();
+            }
+
+            document.addEventListener("visibilitychange", function () {
+                if (document.hidden) stop(); else start();
+            });
+        })();
     </script>
 
 </body>
