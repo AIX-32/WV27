@@ -131,7 +131,7 @@
         }
 
         .intro-stack .intro-brand {
-            z-index: 2;
+            z-index: 10;
             transform: scale(4.5);
             animation: introBrandZoom 0.3s cubic-bezier(0.76, 0, 0.24, 1) 0.15s both,
                 introBrandCollapse 0.3s ease 0.45s forwards;
@@ -146,22 +146,27 @@
 
         .intro-stack img:nth-child(1) {
             --tx: calc(-2 * var(--gap));
+            z-index: 1;
         }
 
         .intro-stack img:nth-child(2) {
             --tx: calc(-1 * var(--gap));
+            z-index: 2;
         }
 
         .intro-stack img:nth-child(3) {
             --tx: 0px;
+            z-index: 3;
         }
 
         .intro-stack img:nth-child(4) {
             --tx: var(--gap);
+            z-index: 2;
         }
 
         .intro-stack img:nth-child(5) {
             --tx: calc(2 * var(--gap));
+            z-index: 1;
         }
 
         .intro-sweep {
