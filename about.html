@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About WV27</title>
+    <meta name="description" content="About us." />
+    <meta name="theme-color" content="#606c38" />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="apple-touch-icon" href="assets/logo.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WV27" />
+    <meta property="og:title" content="WV27" />
+    <meta property="og:description" content="About us." />
+    <meta property="og:url" content="https://aix-32.github.io/WV27/" />
+    <meta property="og:image" content="https://aix-32.github.io/WV27/embed.png" />
+    <meta property="og:image:width" content="2560" />
+    <meta property="og:image:height" content="1440" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="WV27" />
+    <meta name="twitter:description" content="About us." />
+    <meta name="twitter:image" content="https://aix-32.github.io/WV27/embed.png" />
+    <style>
+        @font-face {
+            font-family: 'Ki';
+            src: url('assets/Ki-Light.otf') format('opentype');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Ki';
+            src: url('assets/Ki-LightItalic.otf') format('opentype');
+            font-weight: 300;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: 0;
+        }
+
+        :root {
+            --bg: #f2f2f0;
+            --ink: #000;
+            --accent: #606c38;
+            --accent-ink: #f2f2f0;
+            --dark: #222226;
+            --line: rgba(0, 0, 0, 0.14);
+            --muted: #5f5f5a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Ki', system-ui, sans-serif;
+            font-weight: 300;
+            font-size: 18px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .mini-nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 200;
+            display: flex;
+            align-items: stretch;
+            background: var(--accent);
+        }
+
+        .mini-logo {
+            display: flex;
+        }
+
+        .mini-logo img {
+            display: block;
+            width: 52px;
+            height: 52px;
+        }
+
+        .mini-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 36px;
+            color: var(--bg);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            transition: background 0.2s;
+        }
+
+        .mini-btn:hover {
+            background: rgba(0, 0, 0, 0.16);
+        }
+
+        .hero {
+            min-height: 82vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 0 96px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-inner {
+            display: block;
+        }
+
+        .eyebrow,
+        .sec-label,
+        .product-kicker {
+            color: var(--accent);
+            font-size: 12px;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+        }
+
+        .hero .eyebrow {
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            max-width: 12ch;
+            font-size: clamp(52px, 8vw, 112px);
+            line-height: 0.98;
+            letter-spacing: -0.035em;
+            font-weight: 300;
+        }
+
+        .hero-mark {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 20px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.7em;
+            font-size: 13px;
+        }
+
+        .hero-mark img {
+            width: 96px;
+            height: 96px;
+        }
+
+        .section {
+            padding: 120px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .sec-title {
+            max-width: 15ch;
+            font-size: clamp(38px, 5vw, 72px);
+            line-height: 1.04;
+            letter-spacing: -0.02em;
+            font-weight: 300;
+        }
+
+        .sec-label {
+            margin-bottom: 28px;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 96px;
+            align-items: start;
+            margin-top: 48px;
+        }
+
+        .mission-main {
+            font-size: clamp(24px, 3vw, 38px);
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+        }
+
+        .mission-side {
+            border-top: 1px solid var(--line);
+            padding-top: 24px;
+            color: var(--muted);
+        }
+
+        .mission-side p+p {
+            margin-top: 18px;
+        }
+
+        .principles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--line);
+            margin-top: 64px;
+        }
+
+        .principle {
+            min-height: 280px;
+            padding: 40px 32px 32px 0;
+            border-right: 1px solid var(--line);
+        }
+
+        .principle:not(:first-child) {
+            padding-left: 32px;
+        }
+
+        .principle:last-child {
+            border-right: 0;
+            padding-right: 0;
+        }
+
+        .principle .num {
+            display: block;
+            margin-bottom: 44px;
+            color: var(--accent);
+            font-size: 13px;
+            letter-spacing: 0.2em;
+        }
+
+        .principle h3 {
+            margin-bottom: 16px;
+            font-size: 26px;
+            line-height: 1.2;
+            font-weight: 300;
+        }
+
+        .principle p {
+            max-width: 34ch;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .ecosystem-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 32px;
+            margin-bottom: 64px;
+        }
+
+        .ecosystem-head p {
+            max-width: 34ch;
+            color: var(--muted);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .product {
+            min-height: 340px;
+            padding: 32px 24px;
+            border-right: 1px solid var(--line);
+        }
+
+        .product:last-child {
+            border-right: 0;
+        }
+
+        .product img {
+            display: block;
+            width: 64px;
+            height: 64px;
+            margin-bottom: 52px;
+        }
+
+        .product-kicker {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 10px;
+            letter-spacing: 0.16em;
+        }
+
+        .product h3 {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 12px;
+        }
+
+        .product p {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.55;
+        }
+
+        .cta {
+            background: var(--dark);
+            color: var(--bg);
+            padding: 120px 0;
+        }
+
+        .cta-grid {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 48px;
+            align-items: end;
+        }
+
+        .cta-title {
+            max-width: 16ch;
+            font-size: clamp(42px, 7vw, 88px);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            font-weight: 300;
+        }
+
+        .cta-sub {
+            max-width: 36ch;
+            margin: 24px 0 36px;
+            color: rgba(242, 242, 240, 0.62);
+            font-size: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            border: 1px solid var(--accent);
+            background: var(--accent);
+            color: var(--accent-ink);
+            font-size: 13px;
+            letter-spacing: 0.16em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #4d5730;
+        }
+
+        .cta a:not(.btn) {
+            color: var(--bg);
+        }
+
+        footer {
+            background: var(--dark);
+            color: var(--bg);
+            border-top: 1px solid rgba(242, 242, 240, 0.12);
+            padding: 72px 0 48px;
+        }
+
+        .foot-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .foot-brand {
+            font-size: clamp(44px, 8vw, 112px);
+            line-height: 1;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .foot-nav {
+            display: flex;
+            gap: 36px;
+            flex-wrap: wrap;
+        }
+
+        .foot-nav a {
+            color: rgba(242, 242, 240, 0.6);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .foot-nav a:hover {
+            color: #fff;
+        }
+
+        .foot-copy {
+            width: 100%;
+            margin-top: 48px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(242, 242, 240, 0.12);
+            color: rgba(242, 242, 240, 0.4);
+            font-size: 12px;
+            letter-spacing: 0.1em;
+        }
+
+        .about-copy {
+            max-width: 760px;
+            padding: 80px 0 120px;
+            color: var(--muted);
+            font-size: clamp(20px, 2.2vw, 28px);
+            line-height: 1.55;
+        }
+
+        .about-copy p+p {
+            margin-top: 24px;
+        }
+
+        @media (max-width: 900px) {
+
+            .hero-inner,
+            .mission-grid,
+            .cta-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-mark {
+                align-items: flex-start;
+            }
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product:nth-child(2n) {
+                border-right: 0;
+            }
+
+            .product:last-child {
+                grid-column: 1 / -1;
+                border-right: 0;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .wrap {
+                padding: 0 24px;
+            }
+
+            .mini-nav {
+                top: 12px;
+            }
+
+            .mini-btn {
+                padding: 0 20px;
+            }
+
+            .hero {
+                min-height: 72vh;
+                padding-top: 112px;
+            }
+
+            .hero-inner {
+                gap: 48px;
+            }
+
+            .hero-mark img {
+                width: 72px;
+                height: 72px;
+            }
+
+            .section,
+            .cta {
+                padding: 88px 0;
+            }
+
+            .mission-grid {
+                gap: 48px;
+            }
+
+            .principles {
+                grid-template-columns: 1fr;
+            }
+
+            .principle,
+            .principle:not(:first-child) {
+                min-height: 0;
+                padding: 32px 0;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .principle:last-child {
+                border-bottom: 0;
+            }
+
+            .principle .num {
+                margin-bottom: 24px;
+            }
+
+            .ecosystem-head {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .product,
+            .product:nth-child(2n),
+            .product:last-child {
+                min-height: 0;
+                grid-column: auto;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .product:last-child {
+                border-bottom: 0;
+            }
+
+            .product img {
+                margin-bottom: 32px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="mini-nav" aria-label="Primary navigation">
+        <a class="mini-logo" href="./" aria-label="WV27 home"><img src="assets/logo-nav.png" alt="WV27" /></a>
+        <a class="mini-btn" href="index.html#mission">Go back</a>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="wrap hero-inner">
+                <div>
+                    <div class="eyebrow">About WV27</div>
+                    <h1>WV27 is building a safer world.</h1>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap about-copy">
+            <p>WV27 exists to help nations and institutions reduce crime, solve national problems, and protect their
+                people through stronger intelligence and better planning. No life should be lost because the information
+                arrived too late or the plan was built on uncertainty.</p>
+            <p>We build sovereign systems: owned locally, independent of foreign platforms, and ready to operate without
+                outside reliance. Our goal is simple—give nations the power to understand danger, make better decisions,
+                and act with confidence.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="foot-grid">
+                <div class="foot-brand">WV27</div>
+                <nav class="foot-nav" aria-label="Footer navigation">
+                    <a href="./">Home</a>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="https://discord.gg/jX4Nm9Hq8P" target="_blank" rel="noopener">Discord</a>
+                </nav>
+            </div>
+            <div class="foot-copy">WV27 · A faithful independent ecosystem</div>
+        </div>
+    </footer>
+</body>
+
+</html>
